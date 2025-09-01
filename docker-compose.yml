@@ -1,0 +1,29 @@
+# version: "3"
+services:
+  user-service:
+    build: .
+    container_name: user-service
+    ports:
+      - "4000:4000"
+    environment:
+      - DB_HOST=user-db
+      - DB_USER=root
+      - DB_PASSWORD=root
+      - DB_NAME=user_db
+      - RABBITMQ_HOST=amqp://guest:guest@44.210.52.14:5672 # IP EC2 RabbitMQ
+      # - API_BASE: https://microtasker.my.id
+    depends_on:
+      - user-db
+
+  user-db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD=root
+      MYSQL_DATABASE=user_db
+      # MYSQL_USER=user
+      # MYSQL_PASSWORD=secret
+    volumes:
+      - user-data:/var/lib/mysql
+
+volumes:
+  user-data:
